@@ -49,10 +49,10 @@ describe('extractTransform', () => {
     expect(extractTransform('lighten(  color  ,  0.1  )')).toBe('lighten(0.1)');
   });
 
-  it('should handle nested transforms (extracts outer)', () => {
+  it('should handle nested transforms (extracts outer parameter)', () => {
     const nested = 'transparent(lighten(base, 0.1), 0.5)';
     const result = extractTransform(nested);
-    // The regex pattern for transparent matches the whole thing, extracting the final parameter
-    expect(result).toBe('transparent(0.1)');
+    // Should extract the outer transform's parameter (0.5), not the inner (0.1)
+    expect(result).toBe('transparent(0.5)');
   });
 });
