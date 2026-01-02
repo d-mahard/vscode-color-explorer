@@ -14,7 +14,10 @@
       "Bash(npm ls:*)",
       "Bash(git merge:*)",
       "Bash(git stash:*)",
-      "Bash(git rebase:*)"
+      "Bash(git rebase:*)",
+      "Bash(cd:*)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npm run test:run:*)"
     ]
   }
 }

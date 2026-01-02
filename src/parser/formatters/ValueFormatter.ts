@@ -15,7 +15,7 @@
 export function formatValue(raw: string): string {
   if (!raw) return '';
 
-  raw = raw.trim().replace(/,\s*$/, '');
+  raw = raw.trim().replace(/,\s*$/, '').trim();
 
   // Handle null
   if (raw === 'null') return 'null';
