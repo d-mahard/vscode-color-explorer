@@ -61,6 +61,11 @@ export const ColorRow = memo(function ColorRow({ color }: ColorRowProps) {
         )}
       </td>
 
+      {/* Used By Count */}
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-center text-gray-100">
+        {color.usedBy.length}
+      </td>
+
       {/* Transform */}
       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
         {color.transform || <span className="text-gray-500">—</span>}

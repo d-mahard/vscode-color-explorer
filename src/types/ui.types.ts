@@ -8,7 +8,7 @@ import type { ThemeType, ColorDefinition } from './color.types';
  * Sort configuration for table columns
  */
 export interface SortConfig {
-  column: keyof ColorDefinition | null;
+  column: keyof ColorDefinition | 'usedByCount' | null;
   direction: 'asc' | 'desc';
 }
 
@@ -16,7 +16,7 @@ export interface SortConfig {
  * Table column configuration
  */
 export interface TableColumn {
-  key: keyof ColorDefinition;
+  key: keyof ColorDefinition | 'usedByCount';
   label: string;
   sortable: boolean;
   width: string; // Tailwind width classes

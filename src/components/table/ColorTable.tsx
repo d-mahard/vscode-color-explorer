@@ -49,6 +49,13 @@ const COLUMNS: TableColumn[] = [
     align: 'left',
   },
   {
+    key: 'usedByCount',
+    label: 'Count',
+    sortable: true,
+    width: 'w-24',
+    align: 'center',
+  },
+  {
     key: 'transform',
     label: 'Transform',
     sortable: true,
@@ -71,7 +78,7 @@ export function ColorTable({ colors }: ColorTableProps) {
   });
 
   // Handle column sort
-  const handleSort = (column: keyof ColorDefinition) => {
+  const handleSort = (column: keyof ColorDefinition | 'usedByCount') => {
     setSortConfig((prev) => ({
       column,
       direction:
@@ -87,6 +94,12 @@ export function ColorTable({ colors }: ColorTableProps) {
 
     const sorted = [...colors];
     sorted.sort((a, b) => {
+      // Special handling for usedByCount
+      if (sortConfig.column === 'usedByCount') {
+        const result = a.usedBy.length - b.usedBy.length;
+        return sortConfig.direction === 'asc' ? result : -result;
+      }
+
       const aVal = a[sortConfig.column!];
       const bVal = b[sortConfig.column!];
 

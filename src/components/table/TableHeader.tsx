@@ -10,7 +10,7 @@ import type { ColorDefinition } from '../../types/color.types';
 interface TableHeaderProps {
   columns: TableColumn[];
   sortConfig: SortConfig;
-  onSort: (column: keyof ColorDefinition) => void;
+  onSort: (column: keyof ColorDefinition | 'usedByCount') => void;
 }
 
 export function TableHeader({ columns, sortConfig, onSort }: TableHeaderProps) {
