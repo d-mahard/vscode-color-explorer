@@ -9,75 +9,65 @@ import type { ColorRowProps } from '../../types/ui.types';
 
 export const ColorRow = memo(function ColorRow({ color }: ColorRowProps) {
   return (
-    <tr className="hover:bg-gray-50">
+    <tr className="hover:bg-gray-750">
       {/* Color ID */}
-      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-100">
         <code>{color.colorId}</code>
       </td>
 
       {/* Description */}
-      <td className="px-6 py-4 text-sm text-gray-700">
+      <td className="px-6 py-4 text-sm text-gray-300">
         {color.description}
       </td>
 
       {/* Default Value */}
       <td className="px-6 py-4 whitespace-nowrap text-sm">
-        <code className="text-gray-900">{color.defaultValue}</code>
+        <code className="text-gray-200">{color.defaultValue}</code>
       </td>
 
-      {/* Dependencies */}
+      {/* Dependencies - Show all */}
       <td className="px-6 py-4 text-sm">
         {color.dependsOn.length > 0 ? (
           <div className="flex flex-wrap gap-1">
-            {color.dependsOn.slice(0, 3).map((dep) => (
+            {color.dependsOn.map((dep) => (
               <span
                 key={dep}
-                className="inline-block px-2 py-0.5 text-xs rounded bg-blue-100 text-blue-700"
+                className="inline-block px-2 py-0.5 text-xs rounded bg-blue-900 text-blue-300"
               >
                 {dep}
               </span>
             ))}
-            {color.dependsOn.length > 3 && (
-              <span className="text-xs text-gray-500">
-                +{color.dependsOn.length - 3} more
-              </span>
-            )}
           </div>
         ) : (
-          <span className="text-gray-400">None</span>
+          <span className="text-gray-500">None</span>
         )}
       </td>
 
-      {/* Used By */}
+      {/* Used By - Show all */}
       <td className="px-6 py-4 text-sm">
         {color.usedBy.length > 0 ? (
           <div className="flex flex-wrap gap-1">
-            {color.usedBy.slice(0, 3).map((user) => (
+            {color.usedBy.map((user) => (
               <span
                 key={user}
-                className="inline-block px-2 py-0.5 text-xs rounded bg-green-100 text-green-700"
+                className="inline-block px-2 py-0.5 text-xs rounded bg-green-900 text-green-300"
               >
                 {user}
               </span>
             ))}
-            {color.usedBy.length > 3 && (
-              <span className="text-xs text-gray-500">
-                +{color.usedBy.length - 3} more
-              </span>
-            )}
           </div>
         ) : (
-          <span className="text-gray-400">None</span>
+          <span className="text-gray-500">None</span>
         )}
       </td>
 
       {/* Transform */}
-      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
-        {color.transform || <span className="text-gray-400">—</span>}
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+        {color.transform || <span className="text-gray-500">—</span>}
       </td>
 
       {/* Source */}
-      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
         <span title={color.source}>
           {color.source.split('/').pop() || color.source}
         </span>

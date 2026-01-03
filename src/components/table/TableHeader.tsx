@@ -31,15 +31,15 @@ export function TableHeader({ columns, sortConfig, onSort }: TableHeaderProps) {
   };
 
   return (
-    <thead className="bg-gray-50">
+    <thead className="bg-gray-900">
       <tr>
         {columns.map((column) => (
           <th
             key={column.key}
             scope="col"
             className={`
-              px-6 py-3 text-${column.align} text-xs font-medium text-gray-500 uppercase tracking-wider
-              ${column.sortable ? 'cursor-pointer hover:bg-gray-100 select-none' : ''}
+              px-6 py-3 text-${column.align} text-xs font-medium text-gray-400 uppercase tracking-wider
+              ${column.sortable ? 'cursor-pointer hover:bg-gray-800 select-none' : ''}
               ${column.width}
             `}
             onClick={() => column.sortable && onSort(column.key)}

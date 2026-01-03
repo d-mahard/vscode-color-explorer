@@ -110,21 +110,21 @@ export function ColorTable({ colors }: ColorTableProps) {
 
   if (colors.length === 0) {
     return (
-      <div className="text-center py-12 text-gray-500 border border-gray-200 rounded-lg">
+      <div className="text-center py-12 text-gray-400 border border-gray-700 rounded-lg bg-gray-800">
         No colors to display
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto border border-gray-200 rounded-lg">
-      <table className="min-w-full divide-y divide-gray-200">
+    <div className="overflow-x-auto border border-gray-700 rounded-lg">
+      <table className="min-w-full divide-y divide-gray-700">
         <TableHeader
           columns={COLUMNS}
           sortConfig={sortConfig}
           onSort={handleSort}
         />
-        <tbody className="bg-white divide-y divide-gray-200">
+        <tbody className="bg-gray-800 divide-y divide-gray-700">
           {sortedColors.map((color) => (
             <ColorRow key={color.colorId} color={color} />
           ))}

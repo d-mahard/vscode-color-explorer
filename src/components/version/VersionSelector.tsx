@@ -42,7 +42,7 @@ export function VersionSelector({ value, onChange }: VersionSelectorProps) {
 
   if (error) {
     return (
-      <div className="text-sm text-red-600">
+      <div className="text-sm text-red-400">
         Failed to load versions: {error.message}
       </div>
     );
@@ -52,7 +52,7 @@ export function VersionSelector({ value, onChange }: VersionSelectorProps) {
     <div className="flex items-center gap-3">
       <label
         htmlFor="version-select"
-        className="text-sm font-medium text-gray-700"
+        className="text-sm font-medium text-gray-300"
       >
         VS Code Version:
       </label>
@@ -61,7 +61,7 @@ export function VersionSelector({ value, onChange }: VersionSelectorProps) {
         value={value || ''}
         onChange={handleChange}
         disabled={loading}
-        className="block w-48 px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed"
+        className="block w-48 px-3 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-700 disabled:cursor-not-allowed"
         aria-label="Select VS Code version"
       >
         {loading ? (

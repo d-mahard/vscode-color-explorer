@@ -11,14 +11,14 @@ export function TableControls({ totalCount, filteredCount }: TableControlsProps)
 
   return (
     <div className="flex items-center justify-between py-3">
-      <div className="text-sm text-gray-600">
+      <div className="text-sm text-gray-300">
         {isFiltered ? (
           <span>
-            Showing <strong>{filteredCount}</strong> of <strong>{totalCount}</strong> colors
+            Showing <strong className="text-gray-100">{filteredCount}</strong> of <strong className="text-gray-100">{totalCount}</strong> colors
           </span>
         ) : (
           <span>
-            <strong>{totalCount}</strong> colors
+            <strong className="text-gray-100">{totalCount}</strong> colors
           </span>
         )}
       </div>

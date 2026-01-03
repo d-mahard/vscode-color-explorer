@@ -44,7 +44,7 @@ export function ColorExplorer({ versionData }: ColorExplorerProps) {
   const filteredColors = useSearch(themeColors, debouncedQuery);
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+    <div className="bg-gray-800 border border-gray-700 rounded-lg shadow-sm overflow-hidden">
       {/* Theme Tabs */}
       <ThemeTabs availableThemes={availableThemes} colorCounts={colorCounts} />
 
@@ -63,9 +63,9 @@ export function ColorExplorer({ versionData }: ColorExplorerProps) {
         {filteredColors.length > 0 ? (
           <ColorTable colors={filteredColors} searchQuery={debouncedQuery} />
         ) : (
-          <div className="border border-gray-200 rounded-lg p-12 text-center">
+          <div className="border border-gray-700 rounded-lg p-12 text-center">
             <svg
-              className="mx-auto h-12 w-12 text-gray-400"
+              className="mx-auto h-12 w-12 text-gray-500"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -77,8 +77,8 @@ export function ColorExplorer({ versionData }: ColorExplorerProps) {
                 d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <h3 className="mt-2 text-sm font-medium text-gray-900">No colors found</h3>
-            <p className="mt-1 text-sm text-gray-500">
+            <h3 className="mt-2 text-sm font-medium text-gray-100">No colors found</h3>
+            <p className="mt-1 text-sm text-gray-400">
               No colors match "{searchQuery}". Try a different search term.
             </p>
           </div>

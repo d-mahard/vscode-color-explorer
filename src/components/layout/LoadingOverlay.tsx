@@ -29,27 +29,27 @@ export function LoadingOverlay({
       : 0;
 
   return (
-    <div className="fixed inset-0 bg-white bg-opacity-90 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-gray-900 bg-opacity-95 flex items-center justify-center z-50">
       <div className="max-w-md w-full px-6">
         <div className="text-center mb-6">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
-          <h2 className="text-xl font-semibold text-gray-900 mb-2">
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mb-4"></div>
+          <h2 className="text-xl font-semibold text-gray-100 mb-2">
             {getStageLabel(stage)}
           </h2>
           {currentFile && (
-            <p className="text-sm text-gray-600 truncate">{currentFile}</p>
+            <p className="text-sm text-gray-400 truncate">{currentFile}</p>
           )}
         </div>
 
         {filesTotal && filesTotal > 0 && (
           <div className="space-y-2">
-            <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+            <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
               <div
-                className="bg-blue-600 h-2 rounded-full transition-all duration-300 ease-out"
+                className="bg-blue-500 h-2 rounded-full transition-all duration-300 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <div className="flex justify-between text-sm text-gray-600">
+            <div className="flex justify-between text-sm text-gray-400">
               <span>
                 {filesCompleted} / {filesTotal} files
               </span>
