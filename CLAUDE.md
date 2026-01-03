@@ -106,11 +106,12 @@ npm run test:ui      # UI mode
 ### Git Workflow
 - `main`: Stable releases only
 - Feature branches: `feature/parser`, `feature/github-api`, `feature/table-view`, `feature/comparison`
-- Rebase strategy: Feature branches rebase to main's latest before merging
+- Merge strategy: merge to main after each feature is completed, no fast-forward
+- Commit style: follow Conventional Commit, prepend with commit category such as feat or fix, followed by module in parentheses, double quote, then the commit message.
 
 ## Key Implementation Details
 
-### Edge Cases Handled
+### Parser Edge Cases Handled
 1. Escaped quotes in descriptions: `'Editor\'s background'`
 2. Nested transforms: `transparent(lighten(base, 0.1), 0.5)` → extracts outer parameter `0.5`
 3. Null defaults: `registerColor('id', null, 'desc')`
@@ -121,6 +122,5 @@ npm run test:ui      # UI mode
 
 ## Next Steps
 Choose next feature to implement:
-1. **GitHub API** (feature/github-api): Fetch VS Code releases and color files
-2. **Table View** (feature/table-view): Searchable/sortable color table with theme tabs
-3. **Comparison** (feature/comparison): Version diff view
+1. **Table View** (feature/table-view): Searchable/sortable color table with theme tabs
+2. **Comparison** (feature/comparison): Version diff view
