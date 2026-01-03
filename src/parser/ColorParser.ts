@@ -86,6 +86,7 @@ export class ColorParser {
         dependencies,
         usedBy: [], // Will be populated by computeDependents()
         source: filePath,
+        rawDefaults: defaultsRaw.trim(),
       });
     }
   }
@@ -177,6 +178,7 @@ export class ColorParser {
           usedBy: [...data.usedBy], // usedBy is same across all themes
           transform: themeTransform,
           source: data.source,
+          rawDefaults: data.rawDefaults,
         };
 
         themes[themeType].colors.set(colorId, colorDef);

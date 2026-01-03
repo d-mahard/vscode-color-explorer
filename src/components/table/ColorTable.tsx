@@ -69,6 +69,13 @@ const COLUMNS: TableColumn[] = [
     width: 'w-48',
     align: 'left',
   },
+  {
+    key: 'rawDefaults',
+    label: 'Raw Text',
+    sortable: false,
+    width: 'w-96',
+    align: 'left',
+  },
 ];
 
 export function ColorTable({ colors }: ColorTableProps) {

@@ -77,6 +77,13 @@ export const ColorRow = memo(function ColorRow({ color }: ColorRowProps) {
           {color.source.split('/').pop() || color.source}
         </span>
       </td>
+
+      {/* Raw Text */}
+      <td className="px-6 py-4 text-sm text-gray-400 font-mono max-w-md">
+        <div className="overflow-x-auto">
+          <code className="whitespace-pre-wrap break-all">{color.rawDefaults}</code>
+        </div>
+      </td>
     </tr>
   );
 });
