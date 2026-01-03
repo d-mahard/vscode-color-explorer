@@ -10,6 +10,7 @@ import { useAppContext } from '../../context/AppContext';
 import { ThemeTabs } from './ThemeTabs';
 import { SearchBar } from './SearchBar';
 import { TableControls } from './TableControls';
+import { ColorTable } from '../table/ColorTable';
 import { useSearch } from '../../hooks/useSearch';
 import { useDebounce } from '../../hooks/useDebounce';
 import type { VersionData, ThemeType } from '../../types/color.types';
@@ -58,35 +59,30 @@ export function ColorExplorer({ versionData }: ColorExplorerProps) {
           filteredCount={filteredColors.length}
         />
 
-        {/* Temporary placeholder - ColorTable will go here */}
-        <div className="border border-gray-200 rounded-lg p-6">
-          <div className="text-sm text-gray-600 mb-4">
-            <p>ColorTable component will be added in next step</p>
-            <p className="mt-2">
-              <strong>Filtered results: {filteredColors.length} colors</strong>
+        {/* Color Table */}
+        {filteredColors.length > 0 ? (
+          <ColorTable colors={filteredColors} searchQuery={debouncedQuery} />
+        ) : (
+          <div className="border border-gray-200 rounded-lg p-12 text-center">
+            <svg
+              className="mx-auto h-12 w-12 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <h3 className="mt-2 text-sm font-medium text-gray-900">No colors found</h3>
+            <p className="mt-1 text-sm text-gray-500">
+              No colors match "{searchQuery}". Try a different search term.
             </p>
           </div>
-          {filteredColors.length > 0 ? (
-            <ul className="space-y-2">
-              {filteredColors.slice(0, 10).map((color) => (
-                <li key={color.colorId} className="font-mono text-xs border-b pb-2">
-                  <div className="font-semibold">{color.colorId}</div>
-                  <div className="text-gray-600">{color.description}</div>
-                  <div className="text-gray-500">Default: {color.defaultValue}</div>
-                </li>
-              ))}
-              {filteredColors.length > 10 && (
-                <li className="text-gray-400 text-center py-2">
-                  ... and {filteredColors.length - 10} more colors
-                </li>
-              )}
-            </ul>
-          ) : (
-            <div className="text-center py-8 text-gray-500">
-              No colors found matching "{searchQuery}"
-            </div>
-          )}
-        </div>
+        )}
       </div>
     </div>
   );
