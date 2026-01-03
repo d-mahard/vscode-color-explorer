@@ -117,7 +117,7 @@ export function ColorTable({ colors }: ColorTableProps) {
   }
 
   return (
-    <div className="overflow-x-auto border border-gray-700 rounded-lg">
+    <div className="overflow-x-auto overflow-y-auto max-h-[calc(100vh-20rem)] border border-gray-700 rounded-lg">
       <table className="min-w-full divide-y divide-gray-700">
         <TableHeader
           columns={COLUMNS}
