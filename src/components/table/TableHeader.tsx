@@ -31,7 +31,7 @@ export function TableHeader({ columns, sortConfig, onSort }: TableHeaderProps) {
   };
 
   return (
-    <thead className="bg-gray-900">
+    <thead className="bg-gray-900 sticky top-0 z-10">
       <tr>
         {columns.map((column) => (
           <th
