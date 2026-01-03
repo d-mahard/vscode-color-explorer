@@ -128,13 +128,18 @@ export interface GitHubServiceConfig {
  * Error class for GitHub API errors
  */
 export class GitHubAPIErrorClass extends Error {
+  status: number;
+  response?: unknown;
+
   constructor(
     message: string,
-    public status: number,
-    public response?: unknown
+    status: number,
+    response?: unknown
   ) {
     super(message);
     this.name = 'GitHubAPIError';
+    this.status = status;
+    this.response = response;
   }
 }
 
@@ -142,7 +147,9 @@ export class GitHubAPIErrorClass extends Error {
  * Error class for rate limit exceeded
  */
 export class RateLimitError extends GitHubAPIErrorClass {
-  constructor(public resetAt: number, response?: unknown) {
+  resetAt: number;
+
+  constructor(resetAt: number, response?: unknown) {
     const resetDate = new Date(resetAt * 1000);
     super(
       `GitHub API rate limit exceeded. Resets at ${resetDate.toLocaleTimeString()}`,
@@ -150,6 +157,7 @@ export class RateLimitError extends GitHubAPIErrorClass {
       response
     );
     this.name = 'RateLimitError';
+    this.resetAt = resetAt;
   }
 }
 
@@ -157,8 +165,11 @@ export class RateLimitError extends GitHubAPIErrorClass {
  * Error class for network errors
  */
 export class NetworkError extends Error {
-  constructor(message: string, public cause?: unknown) {
+  cause?: unknown;
+
+  constructor(message: string, cause?: unknown) {
     super(message);
     this.name = 'NetworkError';
+    this.cause = cause;
   }
 }

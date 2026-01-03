@@ -382,7 +382,7 @@ export class StorageService {
   private estimateSize(data: unknown): number {
     try {
       // Custom replacer to handle Map objects
-      const jsonString = JSON.stringify(data, (key, value) => {
+      const jsonString = JSON.stringify(data, (_key, value) => {
         if (value instanceof Map) {
           return Array.from(value.entries());
         }

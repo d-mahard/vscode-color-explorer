@@ -122,9 +122,14 @@ export interface CacheStats {
  * Error class for storage errors
  */
 export class StorageError extends Error {
-  constructor(message: string, public code: string, public cause?: unknown) {
+  code: string;
+  cause?: unknown;
+
+  constructor(message: string, code: string, cause?: unknown) {
     super(message);
     this.name = 'StorageError';
+    this.code = code;
+    this.cause = cause;
   }
 }
 
@@ -132,9 +137,12 @@ export class StorageError extends Error {
  * Error class for IndexedDB-specific errors
  */
 export class DatabaseError extends StorageError {
-  constructor(message: string, public dbError?: unknown) {
+  dbError?: unknown;
+
+  constructor(message: string, dbError?: unknown) {
     super(message, 'DATABASE_ERROR', dbError);
     this.name = 'DatabaseError';
+    this.dbError = dbError;
   }
 }
 
