@@ -14,8 +14,22 @@ See `docs/implementation-plan.md` for detailed implementation plan.
   - Files: 15 modules, 1,152 lines of code
   - Test comparison validated against original Node.js parser (829 colors from 63 files)
 
+- ✅ **GitHub API Integration** (feature/github-api): Complete data fetching and caching system
+  - 52 passing tests (githubService, storageService, colorDataService)
+  - 123 total tests passing (71 parser + 52 services)
+  - Three-layer architecture: GitHub API → Storage → Orchestration
+  - Files: 7 service modules + 3 test files, ~2,600 lines of code
+  - Features:
+    - GitHubService: Fetch releases, tags, and files from Microsoft/vscode repo
+    - StorageService: IndexedDB caching with quota management
+    - ColorDataService: Cache-first orchestration with progress tracking
+    - Rate limiting: Exponential backoff, header parsing, warning thresholds
+    - Batch fetching: 10 files concurrently with 500ms delay between batches
+    - Error handling: Network errors, rate limits, quota exceeded, partial failures
+  - API: loadVersionColorData(), getAvailableVersions(), cache management
+  - Minimal file list: 18 core VS Code color files (expandable to ~63)
+
 ## Active Work
-- [ ] GitHub API integration (feature/github-api)
 - [ ] Table view (feature/table-view)
 - [ ] Comparison view (feature/comparison)
 
@@ -104,10 +118,6 @@ npm run test:ui      # UI mode
 5. Variable resolution: `editorBackground` → `editor.background`
 6. Self-references filtered out
 7. Partial IDs ignored when full IDs exist
-
-### Bug Fixes
-- formatValue: Added second `.trim()` after comma removal
-- extractTransform: Fixed nested transform parameter extraction using `/,\s*([\d.]+)\s*\)$/` (anchored to end)
 
 ## Next Steps
 Choose next feature to implement:
