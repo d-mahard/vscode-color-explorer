@@ -39,7 +39,8 @@ export function extractTransform(raw: string): string | null {
       // For functions that take a final numeric parameter, extract it
       if (['transparent', 'lighten', 'darken'].includes(name)) {
         // Find the last number before the closing paren at the end
-        const paramMatch = raw.match(/,\s*([\d.]+)\s*\)$/);
+        // Matches both: transparent(color, 0.5) and .transparent(0.5)
+        const paramMatch = raw.match(/[\(,]\s*([\d.]+)\s*\)$/);
         if (paramMatch) {
           return `${name}(${paramMatch[1]})`;
         }
