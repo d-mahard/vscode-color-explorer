@@ -132,26 +132,12 @@ export function extractDependenciesFromValue(value: string): string[] {
     /\b([a-z][a-zA-Z0-9]+)\b/g, // camelCase
     /\b([A-Z][A-Z0-9_]+)\b/g, // UPPER_CASE
   ];
-  const keywords = new Set([
-    'transparent',
-    'lighten',
-    'darken',
-    'lessProminent',
-    'oneOf',
-    'ifDefinedThenElse',
-    'opaque',
-    'mix',
-    'rgba',
-    'null',
-    'Color',
-    'nls',
-    'localize',
-  ]);
 
+  // Use the same comprehensive KEYWORDS set as extractDependencies
   for (const varPattern of varPatterns) {
     let match;
     while ((match = varPattern.exec(value)) !== null) {
-      if (!keywords.has(match[1]) && match[1].length > 2 && !isHexLike(match[1])) {
+      if (!KEYWORDS.has(match[1]) && match[1].length > 2 && !isHexLike(match[1])) {
         deps.push(match[1]);
       }
     }

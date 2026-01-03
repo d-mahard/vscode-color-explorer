@@ -22,14 +22,15 @@ export function extractTransform(raw: string): string | null {
 
   // For transforms with numeric parameters, find the LAST comma and number before the closing paren
   // This handles nested transforms correctly: transparent(lighten(base, 0.1), 0.5) -> transparent(0.5)
+  // Also handles method-style transforms: Color.fromHex('#808080').transparent(0.2) -> transparent(0.2)
   const transformPatterns: Array<{ pattern: RegExp; name: string }> = [
-    { pattern: /^transparent\s*\(/, name: 'transparent' },
-    { pattern: /^lighten\s*\(/, name: 'lighten' },
-    { pattern: /^darken\s*\(/, name: 'darken' },
-    { pattern: /^lessProminent\s*\(/, name: 'lessProminent' },
-    { pattern: /^oneOf\s*\(/, name: 'oneOf' },
-    { pattern: /^ifDefinedThenElse\s*\(/, name: 'ifDefinedThenElse' },
-    { pattern: /^opaque\s*\(/, name: 'opaque' },
+    { pattern: /(?:^|\.)transparent\s*\(/, name: 'transparent' },
+    { pattern: /(?:^|\.)lighten\s*\(/, name: 'lighten' },
+    { pattern: /(?:^|\.)darken\s*\(/, name: 'darken' },
+    { pattern: /(?:^|\.)lessProminent\s*\(/, name: 'lessProminent' },
+    { pattern: /(?:^|\.)oneOf\s*\(/, name: 'oneOf' },
+    { pattern: /(?:^|\.)ifDefinedThenElse\s*\(/, name: 'ifDefinedThenElse' },
+    { pattern: /(?:^|\.)opaque\s*\(/, name: 'opaque' },
     { pattern: /ColorTransformType\.Mix/, name: 'mix' },
   ];
 

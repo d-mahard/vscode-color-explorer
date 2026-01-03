@@ -32,9 +32,9 @@ export function parseRegisterColorArgs(argsContent: string): ParsedArgs | null {
   // Description can be: localize(), nls.localize(), or a direct string
   // Note: Handle escaped quotes like \' in single-quoted strings
   const descPatterns = [
-    // nls.localize('key', "description") - double quoted description
+    // nls.localize('key', "description") - double quoted description with escaped quotes
     {
-      regex: /,\s*nls\.localize\s*\(\s*['"][^'"]*['"]\s*,\s*"([^"]+)"\s*\)/,
+      regex: /,\s*nls\.localize\s*\(\s*['"][^'"]*['"]\s*,\s*"((?:[^"\\]|\\.)*)"\s*\)/,
       type: 'localize',
     },
     // nls.localize('key', 'description') - single quoted, handles escaped apostrophes \'
@@ -42,9 +42,9 @@ export function parseRegisterColorArgs(argsContent: string): ParsedArgs | null {
       regex: /,\s*nls\.localize\s*\(\s*['"][^'"]*['"]\s*,\s*'((?:[^'\\]|\\.)*)'\s*\)/,
       type: 'localize',
     },
-    // localize('key', "description")
+    // localize('key', "description") - double quoted description with escaped quotes
     {
-      regex: /,\s*localize\s*\(\s*['"][^'"]*['"]\s*,\s*"([^"]+)"\s*\)/,
+      regex: /,\s*localize\s*\(\s*['"][^'"]*['"]\s*,\s*"((?:[^"\\]|\\.)*)"\s*\)/,
       type: 'localize',
     },
     // localize('key', 'description') - single quoted, handles escaped apostrophes \'
@@ -52,8 +52,8 @@ export function parseRegisterColorArgs(argsContent: string): ParsedArgs | null {
       regex: /,\s*localize\s*\(\s*['"][^'"]*['"]\s*,\s*'((?:[^'\\]|\\.)*)'\s*\)/,
       type: 'localize',
     },
-    // Direct string: , "description" at end
-    { regex: /,\s*"([^"]+)"\s*\)?\s*$/, type: 'direct' },
+    // Direct string: , "description" at end - with escaped quotes
+    { regex: /,\s*"((?:[^"\\]|\\.)*)"\s*\)?\s*$/, type: 'direct' },
     // Direct string: , 'description' at end (with escaped quotes)
     { regex: /,\s*'((?:[^'\\]|\\.)*)'\s*\)?\s*$/, type: 'direct' },
   ];
