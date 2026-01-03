@@ -10,6 +10,7 @@ import { ErrorBoundary } from './components/layout/ErrorBoundary';
 import { Header } from './components/layout/Header';
 import { LoadingOverlay } from './components/layout/LoadingOverlay';
 import { VersionSelector } from './components/version/VersionSelector';
+import { ColorExplorer } from './components/explorer/ColorExplorer';
 import { useColorData } from './hooks/useColorData';
 
 function AppContent() {
@@ -65,31 +66,8 @@ function AppContent() {
           </div>
         )}
 
-        {/* Data Loaded - ColorExplorer will go here */}
-        {data && !loading && !error && (
-          <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">
-              Version {data.version} Loaded Successfully
-            </h2>
-            <div className="space-y-2 text-sm text-gray-600">
-              <p>
-                <strong>Dark theme:</strong> {data.themes.dark.colors.size} colors
-              </p>
-              <p>
-                <strong>Light theme:</strong> {data.themes.light.colors.size} colors
-              </p>
-              <p>
-                <strong>HC Dark theme:</strong> {data.themes.hcDark.colors.size} colors
-              </p>
-              <p>
-                <strong>HC Light theme:</strong> {data.themes.hcLight.colors.size} colors
-              </p>
-            </div>
-            <p className="mt-4 text-sm text-gray-500">
-              ColorExplorer component will be added in Phase 2
-            </p>
-          </div>
-        )}
+        {/* Data Loaded - Show ColorExplorer */}
+        {data && !loading && !error && <ColorExplorer versionData={data} />}
 
         {/* No Version Selected */}
         {!selectedVersion && !loading && (
