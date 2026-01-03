@@ -55,4 +55,22 @@ describe('extractTransform', () => {
     // Should extract the outer transform's parameter (0.5), not the inner (0.1)
     expect(result).toBe('transparent(0.5)');
   });
+
+  it('should extract method-style transparent transform', () => {
+    // Test case from panelSectionHeader.background
+    expect(extractTransform("Color.fromHex('#808080').transparent(0.2)")).toBe('transparent(0.2)');
+    expect(extractTransform("Color.fromHex('#FFFFFF').transparent(0.5)")).toBe('transparent(0.5)');
+  });
+
+  it('should extract method-style lighten transform', () => {
+    expect(extractTransform("Color.fromHex('#000000').lighten(0.3)")).toBe('lighten(0.3)');
+  });
+
+  it('should extract method-style darken transform', () => {
+    expect(extractTransform("Color.fromHex('#FFFFFF').darken(0.1)")).toBe('darken(0.1)');
+  });
+
+  it('should handle method-style transforms with whitespace around params', () => {
+    expect(extractTransform("Color.fromHex('#808080').transparent( 0.2 )")).toBe('transparent(0.2)');
+  });
 });

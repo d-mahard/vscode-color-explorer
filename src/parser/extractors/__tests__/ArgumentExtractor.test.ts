@@ -87,4 +87,24 @@ describe('parseRegisterColorArgs', () => {
     expect(result).not.toBeNull();
     expect(result?.colorId).toBe('test');
   });
+
+  it('should handle escaped quotes in localize() description', () => {
+    // Test case from editorGroupHeader.noTabsBackground
+    const args = `'editorGroupHeader.noTabsBackground', editorBackground, localize('editorGroupHeaderBackground', "Background color of the editor group title header when (\\"workbench.editor.showTabs\\": \\"single\\"). Editor groups are the containers of editors.")`;
+    const result = parseRegisterColorArgs(args);
+
+    expect(result).not.toBeNull();
+    expect(result?.colorId).toBe('editorGroupHeader.noTabsBackground');
+    expect(result?.defaultsRaw).toBe('editorBackground');
+    expect(result?.description).toBe('Background color of the editor group title header when ("workbench.editor.showTabs": "single"). Editor groups are the containers of editors.');
+  });
+
+  it('should handle escaped quotes in nls.localize() description', () => {
+    const args = `'test.color', '#fff', nls.localize('testKey', "Text with \\"quoted\\" words")`;
+    const result = parseRegisterColorArgs(args);
+
+    expect(result).not.toBeNull();
+    expect(result?.colorId).toBe('test.color');
+    expect(result?.description).toBe('Text with "quoted" words');
+  });
 });
