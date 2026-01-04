@@ -33,7 +33,7 @@ export interface ColorDefinition {
   /** Source file path where this color is defined */
   source: string;
 
-  /** Raw defaults text from registerColor() second argument (for validation) */
+  /** Full raw registerColor() call text from source (for validation) */
   rawDefaults: string;
 }
 
@@ -91,7 +91,7 @@ export interface ParsedColorData {
   /** Source file path */
   source: string;
 
-  /** Raw defaults text from registerColor() second argument */
+  /** Full raw registerColor() call text from source */
   rawDefaults: string;
 }
 

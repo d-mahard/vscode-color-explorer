@@ -62,6 +62,9 @@ export class ColorParser {
       const argsContent = extractBalancedParens(content, startIndex);
       if (!argsContent) continue;
 
+      // Capture the full registerColor() call for validation
+      const fullRegisterColorCall = `registerColor(${argsContent})`;
+
       // Parse the arguments: 'colorId', defaults, description[, needsTransparency]
       const parsed = parseRegisterColorArgs(argsContent);
       if (!parsed) continue;
@@ -86,7 +89,7 @@ export class ColorParser {
         dependencies,
         usedBy: [], // Will be populated by computeDependents()
         source: filePath,
-        rawDefaults: defaultsRaw.trim(),
+        rawDefaults: fullRegisterColorCall,
       });
     }
   }
