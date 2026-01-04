@@ -29,8 +29,32 @@ See `docs/implementation-plan.md` for detailed implementation plan.
   - API: loadVersionColorData(), getAvailableVersions(), cache management
   - Minimal file list: 18 core VS Code color files (expandable to ~63)
 
+- ✅ **Table View** (feature/table-view): Searchable, sortable color table with dark mode UI
+  - 100 total tests passing (71 parser + 19 parser edge cases + 10 hooks)
+  - Files: 30+ components, hooks, utilities, and test files
+  - Features:
+    - Dark mode UI with full-width responsive layout
+    - Version selector with loading states
+    - Theme tabs (Dark, Light, HC Dark, HC Light)
+    - Debounced search filtering (300ms) by color ID and description
+    - Sortable columns: Color ID, Description, Transform, Source, Used By Count
+    - 8 data columns: ID, Description, Default Value, Dependencies, Used By, Count, Transform, Source, Raw Text
+    - Enhanced table cells:
+      - ColorIdCell: ID with copy-to-clipboard button
+      - ColorSwatchCell: Visual color preview for hex/rgba values, placeholder for references
+      - CopyButton: Reusable copy button with 2-second feedback
+    - Sticky column headers with scrollable table container
+    - Full dependency/usage display (no truncation)
+    - Raw text validation column (600px) showing full registerColor() call
+  - Parser improvements:
+    - Fixed escaped quote handling in localize() descriptions
+    - Fixed method-style transform detection (e.g., `.transparent(0.2)`)
+    - Fixed transform parameter extraction for both function and method styles
+    - Fixed Color method/literal filtering (fromHex, white, black, etc.)
+  - Custom hooks: useColorData, useSearch, useSort, useDebounce, useCopyToClipboard
+  - Test environment: Vitest with happy-dom, @testing-library/react
+
 ## Active Work
-- [ ] Table view (feature/table-view)
 - [ ] Comparison view (feature/comparison)
 
 ## Tech Stack
@@ -59,6 +83,7 @@ interface ColorDefinition {
   usedBy: string[];
   transform: string;
   source: string;
+  rawDefaults: string;       // Full registerColor() call text for validation
 }
 
 interface ThemeData {
@@ -112,15 +137,16 @@ npm run test:ui      # UI mode
 ## Key Implementation Details
 
 ### Parser Edge Cases Handled
-1. Escaped quotes in descriptions: `'Editor\'s background'`
-2. Nested transforms: `transparent(lighten(base, 0.1), 0.5)` → extracts outer parameter `0.5`
-3. Null defaults: `registerColor('id', null, 'desc')`
-4. Theme-specific dependencies: Dark uses colorA, light uses colorB
-5. Variable resolution: `editorBackground` → `editor.background`
-6. Self-references filtered out
-7. Partial IDs ignored when full IDs exist
+1. Escaped quotes in localize() descriptions: `localize('key', "text with \"quotes\"")`
+2. Method-style transforms: `.transparent(0.2)` vs function-style `transparent(x, 0.2)`
+3. Transform parameter extraction: Both `transparent(x, 0.5)` and `.transparent(0.5)` → extracts `0.5`
+4. Color method/literal filtering: Filters out `fromHex`, `white`, `black`, etc. from dependencies
+5. Nested transforms: `transparent(lighten(base, 0.1), 0.5)` → extracts outer parameter `0.5`
+6. Null defaults: `registerColor('id', null, 'desc')`
+7. Theme-specific dependencies: Dark uses colorA, light uses colorB
+8. Variable resolution: `editorBackground` → `editor.background`
+9. Self-references filtered out
+10. Partial IDs ignored when full IDs exist
 
 ## Next Steps
-Choose next feature to implement:
-1. **Table View** (feature/table-view): Searchable/sortable color table with theme tabs
-2. **Comparison** (feature/comparison): Version diff view
+**Comparison View** (feature/comparison): Version diff view to compare color definitions across VS Code versions
