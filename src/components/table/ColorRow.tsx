@@ -6,13 +6,15 @@
 
 import { memo } from 'react';
 import type { ColorRowProps } from '../../types/ui.types';
+import { ColorIdCell } from './cells/ColorIdCell';
+import { ColorSwatchCell } from './cells/ColorSwatchCell';
 
 export const ColorRow = memo(function ColorRow({ color }: ColorRowProps) {
   return (
     <tr className="hover:bg-gray-750">
       {/* Color ID */}
-      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-100">
-        <code>{color.colorId}</code>
+      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+        <ColorIdCell colorId={color.colorId} />
       </td>
 
       {/* Description */}
@@ -21,8 +23,8 @@ export const ColorRow = memo(function ColorRow({ color }: ColorRowProps) {
       </td>
 
       {/* Default Value */}
-      <td className="px-6 py-4 whitespace-nowrap text-sm">
-        <code className="text-gray-200">{color.defaultValue}</code>
+      <td className="px-6 py-4 text-sm">
+        <ColorSwatchCell value={color.defaultValue} />
       </td>
 
       {/* Dependencies - Show all */}
