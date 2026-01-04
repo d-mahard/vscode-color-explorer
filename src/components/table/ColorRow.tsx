@@ -79,9 +79,9 @@ export const ColorRow = memo(function ColorRow({ color }: ColorRowProps) {
       </td>
 
       {/* Raw Text */}
-      <td className="px-6 py-4 text-sm text-gray-400 font-mono max-w-md">
-        <div className="overflow-x-auto">
-          <code className="whitespace-pre-wrap break-all">{color.rawDefaults}</code>
+      <td className="px-6 py-4 text-sm text-gray-400 font-mono">
+        <div className="max-w-[600px] overflow-x-auto">
+          <code className="whitespace-pre-wrap break-words">{color.rawDefaults}</code>
         </div>
       </td>
     </tr>

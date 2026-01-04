@@ -73,7 +73,7 @@ const COLUMNS: TableColumn[] = [
     key: 'rawDefaults',
     label: 'Raw Text',
     sortable: false,
-    width: 'w-96',
+    width: 'w-[600px]',
     align: 'left',
   },
 ];
